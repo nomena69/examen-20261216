@@ -31,7 +31,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
-| 1. Conception et base de données | E1,E2 | 8h45 | | |
+| 1. Conception et base de données | E1,E2 | 8h45 | 9h50 | oui |
 | 2. Requêtes SQL : activité et bénéfices | | | | |
 | 3. Pannes et disponibilité | | | | |
 | 4. Salaire et pourcentages modifiables | | | | |
@@ -60,6 +60,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | chauffeur | Répertorie les chauffeurs qui conduisent les tracteurs lors des interventions journalières.intervention : Enregistre chaque travail effectué sur une parcelle par un tracteur et un chauffeur donné, avec les dates/heures, la recette encaissée et le gasoil consommé. | id_chauffeur, nom, prenom |
 | intervention | Enregistre chaque travail effectué sur une parcelle par un tracteur et un chauffeur donné, avec les dates/heures, la recette encaissée et le gasoil consommé. | id_intervention, id_tracteur, id_chauffeur, id_parcelle, date_debut, date_fin, montant_recette, montant_gasoil |
 | panne_tracteur | Enregistre les périodes d'immobilisation d'un tracteur en panne afin de vérifier sa disponibilité à une date donnée et de calculer le taux de pannes mensuel. | id_panne, id_tracteur, date_debut, date_fin, motif | 
+|regle_salaire| Conserve l'historique des pourcentages de calcul du salaire journalier (taux haut et taux bas) selon leur période de validité afin que les anciens salaires restent exacts après modification.   |id_regle, taux_haut, taux_bas, date_debut_effet, date_fin_effet |
 
 ### 3.2 Schéma (MCD ou MLD)
 

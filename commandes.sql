@@ -39,4 +39,12 @@ CREATE TABLE panne_tracteur (
     FOREIGN KEY (id_tracteur) REFERENCES tracteur(id_tracteur)
 );
 
+CREATE TABLE regle_salaire (
+    id_regle INTEGER PRIMARY KEY AUTOINCREMENT,
+    taux_haut DECIMAL(5, 2) NOT NULL,
+    taux_bas DECIMAL(5, 2) NOT NULL,
+    date_debut_effet DATE NOT NULL,
+    date_fin_effet DATE
+);
+
 
