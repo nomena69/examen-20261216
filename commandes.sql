@@ -82,13 +82,21 @@ INSERT INTO intervention (id_tracteur, id_chauffeur, id_parcelle, date_debut, da
 (2, 1, 5, '2026-12-03 07:30:00', '2026-12-03 11:30:00', 120000.00, 28000.00),
 (4, 4, 1, '2026-12-03 13:00:00', '2026-12-03 16:30:00', 60000.00, 15000.00);
 
+INSERT INTO regle_salaire (taux_haut, taux_bas, date_debut_effet, date_fin_effet) VALUES
+(20.00, 6.00, '2026-01-01', '2026-12-02');
+
+INSERT INTO regle_salaire (taux_haut, taux_bas, date_debut_effet, date_fin_effet) VALUES
+(22.00, 7.00, '2026-12-03', NULL);
 
 CREATE OR REPLACE VIEW vue_intervention AS
 SELECT
     id_intervention,
+    chauffeur.id_chauffeur as id_chauffeur,
     chauffeur.nom,
     prenom,
+    tracteur.id_tracteur as id_tracteur,
     modele,
+    parcelle.id_parcelle as id_parcelle,
     surface_ha,
     date_debut,
     date_fin,
@@ -164,3 +172,24 @@ WHERE tracteur.id_tracteur NOT IN (
     WHERE date_debut <= '2026-12-10'
     AND (date_fin IS NULL OR date_fin >= '2026-12-10')
 );
+
+-- salaire
+SELECT
+    date(date_debut) as date_debut,
+    nom,
+    prenom,
+    tracteur.modele as modele,
+    SUM(montant_recette),
+    recette_minimum,
+    CASE
+        WHEN SUM(montant_recette) >= recette_minimum
+            THEN SUM(montant_recette) * taux_haut / 100.0
+        ELSE SUM(montant_recette) * taux_bas / 100.0
+    END as salaire
+FROM vue_intervention
+JOIN tracteur ON tracteur.id_tracteur = vue_intervention.id_tracteur
+JOIN regle_salaire
+    ON date(date_debut) >= date_debut_effet
+   AND (date_fin_effet IS NULL OR date(date_debut) <= date_fin_effet)
+GROUP BY date(date_debut), id_chauffeur, nom, prenom, vue_intervention.id_tracteur, modele, recette_minimum, taux_haut, taux_bas
+ORDER BY date(date_debut), nom;

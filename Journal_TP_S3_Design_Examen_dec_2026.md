@@ -34,7 +34,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 1. Conception et base de données | E1,E2 | 8h45 | 10h20 | oui |
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 9h55 | 10h35 | oui |
 | 3. Pannes et disponibilité | E1 | 10h40 | 11h02 | oui |
-| 4. Salaire et pourcentages modifiables | | | | |
+| 4. Salaire et pourcentages modifiables | E2 | 11h05 | 11h36 | oui |
 | 5. Application web (3 pages) | | | | |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
@@ -46,6 +46,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 10h20 | E2 | vrai_commitPrincipal-1 | Conception et base de données  |
 | 10h35 | E2 | vrai_commitPrincipal-2 | Requêtes SQL : activité et bénéfices |
 |  11h04 | E1 | vrai_commitPrincipal-3 | Pannes et disponibilité |
+|  11h37 | E2 | vrai_commitPrincipal-4 | Salaire et pourcentages modifiables |
 
 ---
 
@@ -171,9 +172,12 @@ INSERT INTO intervention (id_tracteur, id_chauffeur, id_parcelle, date_debut, da
 CREATE OR REPLACE VIEW vue_intervention AS
 SELECT
     id_intervention,
+    chauffeur.id_chauffeur as id_chauffeur,
     chauffeur.nom,
     prenom,
+    tracteur.id_tracteur as id_tracteur,
     modele,
+    parcelle.id_parcelle as id_parcelle,
     surface_ha,
     date_debut,
     date_fin,
@@ -190,7 +194,8 @@ INSERT INTO panne_tracteur (id_tracteur, date_debut, date_fin, motif) VALUES
 (3, '2026-12-03', '2026-12-04', 'Fuite circuit gasoil'),
 (1, '2026-12-10', NULL, 'Révision embrayage en cours');
 
-
+INSERT INTO regle_salaire (taux_haut, taux_bas, date_debut_effet, date_fin_effet) VALUES
+(20.00, 6.00, '2026-01-01', '2026-12-02');
 
 
 ```
@@ -317,31 +322,53 @@ WHERE tracteur.id_tracteur NOT IN (
 Règle appliquée : 20 % si recette journalière ≥ recette minimum, 6 % sinon.
 
 ```sql
-
+SELECT
+    date(date_debut) as date_debut,
+    nom,
+    prenom,
+    tracteur.modele as modele,
+    SUM(montant_recette),
+    recette_minimum,
+    CASE
+        WHEN SUM(montant_recette) >= recette_minimum
+            THEN SUM(montant_recette) * taux_haut / 100.0
+        ELSE SUM(montant_recette) * taux_bas / 100.0
+    END as salaire
+FROM vue_intervention
+JOIN tracteur ON tracteur.id_tracteur = vue_intervention.id_tracteur
+JOIN regle_salaire
+    ON date(date_debut) >= date_debut_effet
+   AND (date_fin_effet IS NULL OR date(date_debut) <= date_fin_effet)
+GROUP BY date(date_debut), id_chauffeur, nom, prenom, vue_intervention.id_tracteur, modele, recette_minimum, taux_haut, taux_bas
+ORDER BY date(date_debut), nom;
 ```
 
 Résultat obtenu :
 
-```text
+![Schéma MLD](img/req-4.png)
 
-```
 
 ### Modification des pourcentages
 
-Méthode choisie pour conserver les anciens salaires corrects (historique, date d'effet, autre) :
+Méthode choisie pour conserver les anciens salaires corrects (historique, date d'effet, autre) : date d'effet dans regle_salaire
 
 Schéma de la table des pourcentages :
 
 ```sql
-
+CREATE TABLE regle_salaire (
+    id_regle INTEGER PRIMARY KEY AUTO_INCREMENT,
+    taux_haut DECIMAL(5, 2) NOT NULL,
+    taux_bas DECIMAL(5, 2) NOT NULL,
+    date_debut_effet DATE NOT NULL,
+    date_fin_effet DATE
+);
 ```
 
 Test réalisé (avant et après modification) :
 
 | Chauffeur | Jour | Salaire avant modification | Salaire après modification | Identique pour les anciens jours |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| 1 | 2026-12-01 | 20000 | 26400 | non |
 
 ---
 
