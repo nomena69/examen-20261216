@@ -82,3 +82,21 @@ INSERT INTO intervention (id_tracteur, id_chauffeur, id_parcelle, date_debut, da
 (2, 1, 5, '2026-12-03 07:30:00', '2026-12-03 11:30:00', 120000.00, 28000.00),
 (4, 4, 1, '2026-12-03 13:00:00', '2026-12-03 16:30:00', 60000.00, 15000.00);
 
+
+CREATE OR REPLACE VIEW vue_intervention AS
+SELECT
+    id_intervention,
+    chauffeur.nom,
+    prenom,
+    modele,
+    surface_ha,
+    date_debut,
+    date_fin,
+    montant_recette,
+    montant_gasoil
+FROM intervention
+JOIN chauffeur ON intervention.id_chauffeur = chauffeur.id_chauffeur
+JOIN tracteur ON intervention.id_tracteur = tracteur.id_tracteur
+JOIN parcelle ON intervention.id_parcelle = parcelle.id_parcelle;
+
+
