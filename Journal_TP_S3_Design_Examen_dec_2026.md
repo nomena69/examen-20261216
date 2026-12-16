@@ -47,7 +47,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 10h35 | E2 | vrai_commitPrincipal-2 | Requêtes SQL : activité et bénéfices |
 |  11h04 | E1 | vrai_commitPrincipal-3 | Pannes et disponibilité |
 |  11h37 | E2 | vrai_commitPrincipal-4 | Salaire et pourcentages modifiables |
-|  12h00 | E2 | Liste Par jour | Page de la liste par jour (demande 1) avec un filtre sur la date |
+|  13h20 | E1 | Formulaire d'ajout | Application web |
 
 ---
 
@@ -392,7 +392,7 @@ Test réalisé (avant et après modification) :
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | | | | |
+| Saisie d'une intervention | GET / ; POST /intervention  | FormController : 'affForm' ; FormController: 'insert_intervention'| Oui | E1 |
 | Liste par jour avec filtre sur la date | | | | |
 | Salaire journalier et modification des pourcentages | | | | |
 
@@ -400,7 +400,7 @@ Test réalisé (avant et après modification) :
 
 Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
-- Saisie d'une intervention : `![saisie](captures/saisie.png)`
+- Saisie d'une intervention : ![Schéma MLD](captures/saisie.png)
 - Liste par jour : `![liste](captures/liste.png)`
 - Salaire : `![salaire](captures/salaire.png)`
 
