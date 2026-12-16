@@ -198,6 +198,9 @@ INSERT INTO regle_salaire (taux_haut, taux_bas, date_debut_effet, date_fin_effet
 (20.00, 6.00, '2026-01-01', '2026-12-02');
 
 
+INSERT INTO regle_salaire (taux_haut, taux_bas, date_debut_effet, date_fin_effet) VALUES
+(22.00, 7.00, '2026-12-03', NULL);
+
 ```
 
 Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours couverts.
