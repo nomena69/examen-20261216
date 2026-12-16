@@ -1,23 +1,23 @@
 CREATE TABLE parcelle (
-    id_parcelle INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_parcelle INTEGER PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR(100) NOT NULL,
     surface_ha DECIMAL(8, 2) NOT NULL
 );
 
 CREATE TABLE tracteur (
-    id_tracteur INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER PRIMARY KEY AUTO_INCREMENT,
     modele VARCHAR(100) NOT NULL,
     recette_minimum DECIMAL(12, 2) NOT NULL
 );
 
 CREATE TABLE chauffeur (
-    id_chauffeur INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_chauffeur INTEGER PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE intervention (
-    id_intervention INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_intervention INTEGER PRIMARY KEY AUTO_INCREMENT,
     id_tracteur INTEGER NOT NULL,
     id_chauffeur INTEGER NOT NULL,
     id_parcelle INTEGER NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE intervention (
 );
 
 CREATE TABLE panne_tracteur (
-    id_panne INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_panne INTEGER PRIMARY KEY AUTO_INCREMENT,
     id_tracteur INTEGER NOT NULL,
     date_debut DATE NOT NULL,
     date_fin DATE,
@@ -40,7 +40,7 @@ CREATE TABLE panne_tracteur (
 );
 
 CREATE TABLE regle_salaire (
-    id_regle INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_regle INTEGER PRIMARY KEY AUTO_INCREMENT,
     taux_haut DECIMAL(5, 2) NOT NULL,
     taux_bas DECIMAL(5, 2) NOT NULL,
     date_debut_effet DATE NOT NULL,
