@@ -6,7 +6,7 @@
     <title>Nouvelle intervention</title>
 </head>
 <body>
-    <a href="liste.php">Voir la liste des interventions</a>
+    <a href="/listeTraitement">Voir la liste des interventions</a>
     <h1>Ajouter une intervention</h1>
 
     <form action="intervention" method="POST">
