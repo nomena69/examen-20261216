@@ -112,3 +112,14 @@ FROM vue_intervention
 GROUP BY date_debut, modele, nom, prenom;
 
 
+SELECT
+    modele,
+    (SUM(montant_recette) - SUM(montant_gasoil)) AS benefice
+FROM vue_intervention
+GROUP BY modele;
+
+SELECT
+    (SUM(montant_recette) - SUM(montant_gasoil)) AS benefice,
+    DATE(date_fin) AS date
+FROM vue_intervention
+GROUP BY DATE(date_fin);

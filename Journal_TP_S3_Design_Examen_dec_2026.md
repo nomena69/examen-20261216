@@ -32,7 +32,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
 | 1. Conception et base de données | E1,E2 | 8h45 | 10h20 | oui |
-| 2. Requêtes SQL : activité et bénéfices | E1,E2 | 9h55 | | |
+| 2. Requêtes SQL : activité et bénéfices | E1,E2 | 9h55 | 10h35 | oui |
 | 3. Pannes et disponibilité | | | | |
 | 4. Salaire et pourcentages modifiables | | | | |
 | 5. Application web (3 pages) | | | | |
@@ -44,7 +44,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
 | 10h20 | E2 | vrai_commitPrincipal-1 | Conception et base de données  |
-| | | | |
+| 10h35 | E2 | vrai_commitPrincipal-2 | Requêtes SQL : activité et bénéfices |
 | | | | |
 
 ---
@@ -66,7 +66,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 Coller ici le schéma (image ou texte) :
 
-![Schéma MLD](schema.png)
+![Schéma MLD](img/schema.png)
 
 ### 3.3 Choix de conception à justifier
 
@@ -213,35 +213,41 @@ GROUP BY date_debut, modele, nom, prenom;
 Résultat obtenu (copie du tableau ou capture) :
 
 
-![Schéma MLD](req-1.png)
+![Schéma MLD](img/req-1.png)
 
 Difficultés rencontrées :
 
 ### Demande 2 – Total du bénéfice par tracteur
 
 ```sql
-
+SELECT
+    modele,
+    (SUM(montant_recette) - SUM(montant_gasoil)) AS benefice
+FROM vue_intervention
+GROUP BY modele;
 ```
 
 Résultat obtenu :
 
-```text
+![Schéma MLD](img/req-2.png)
 
-```
 
 Vérification manuelle d'au moins un total (calcul à la main) :
 
 ### Demande 3 – Total du bénéfice par jour
 
 ```sql
-
+SELECT
+    (SUM(montant_recette) - SUM(montant_gasoil)) AS benefice,
+    DATE(date_fin) AS date
+FROM vue_intervention
+GROUP BY DATE(date_fin);
 ```
 
 Résultat obtenu :
 
-```text
+![Schéma MLD](img/req-3.png)
 
-```
 
 ---
 
