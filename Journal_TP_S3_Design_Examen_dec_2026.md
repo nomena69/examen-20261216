@@ -47,6 +47,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 10h35 | E2 | vrai_commitPrincipal-2 | Requêtes SQL : activité et bénéfices |
 |  11h04 | E1 | vrai_commitPrincipal-3 | Pannes et disponibilité |
 |  11h37 | E2 | vrai_commitPrincipal-4 | Salaire et pourcentages modifiables |
+|  12h00 | E2 | Liste Par jour | Page de la liste par jour (demande 1) avec un filtre sur la date |
 
 ---
 
