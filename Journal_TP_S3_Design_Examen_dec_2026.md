@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 9h55 | 10h35 | oui |
 | 3. Pannes et disponibilité | E1 | 10h40 | 11h02 | oui |
 | 4. Salaire et pourcentages modifiables | E2 | 11h05 | 11h36 | oui |
-| 5. Application web (3 pages) | | | | |
+| 5. Application web (3 pages) | E1, E2 | 11h40 | | |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
 
