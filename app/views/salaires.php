@@ -22,10 +22,6 @@
                 <th>Tracteur</th>
                 <th>Total recette</th>
                 <th>Recette min</th>
-                <th>Taux bas (%)</th>
-                <th>Taux haut (%)</th>
-                <th>Début effet</th>
-                <th>Fin effet</th>
                 <th>Salaire</th>
             </tr>
         </thead>
@@ -36,18 +32,14 @@
                         <td><?= $ligne['date_debut'] ?></td>
                         <td><?= $ligne['nom'] . ' ' . $ligne['prenom'] ?></td>
                         <td><?= $ligne['modele'] ?></td>
-                        <td><?= $ligne['total_recette'] ?></td>
+                        <td><?= $ligne['SUM(montant_recette)'] ?></td>
                         <td><?= $ligne['recette_minimum'] ?></td>
-                        <td><?= $ligne['taux_bas'] ?></td>
-                        <td><?= $ligne['taux_haut'] ?></td>
-                        <td><?= $ligne['date_debut_effet'] ?></td>
-                        <td><?= $ligne['date_fin_effet'] ?? '-' ?></td>
                         <td><?= $ligne['salaire'] ?></td>
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>
                 <tr>
-                    <td colspan="10">Aucun salaire journalier trouvé.</td>
+                    <td colspan="6">Aucun salaire journalier trouvé.</td>
                 </tr>
             <?php endif; ?>
         </tbody>

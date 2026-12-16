@@ -7,6 +7,8 @@
 </head>
 <body>
     <a href="/listeTraitement">Voir la liste des interventions</a>
+    <br>
+    <a href="/salaires">Voir les salaires journaliers</a>
     <h1>Ajouter une intervention</h1>
 
     <form action="intervention" method="POST">

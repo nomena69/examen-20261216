@@ -48,6 +48,9 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |  11h04 | E1 | vrai_commitPrincipal-3 | Pannes et disponibilité |
 |  11h37 | E2 | vrai_commitPrincipal-4 | Salaire et pourcentages modifiables |
 |  13h20 | E1 | Formulaire d'ajout | Application web |
+|  13h45 | E2 | Liste par jour | Application web |
+|  14h20 | E1 | Formulaire salaire + liste salaire journalier | Application web |
+
 
 ---
 
@@ -394,7 +397,7 @@ Test réalisé (avant et après modification) :
 |---|---|---|---|---|
 | Saisie d'une intervention | GET / ; POST /intervention  | FormController : 'affForm' ; FormController: 'insert_intervention'| Oui | E1 |
 | Liste par jour avec filtre sur la date | GET /listeTraitement(/@date) | ListController: 'affListe' | Oui | E2 |
-| Salaire journalier et modification des pourcentages | | | | |
+| Salaire journalier et modification des pourcentages | GET /salaires ; GET /salaires/pourcentages ; POST /salaires/pourcentages | SalaireController:affSalaireJournalier ;SalaireController: affFormRegle ; SalaireController: update_pourcentages | Oui | E1 |
 
 ### 7.3 Captures d'écran
 
@@ -402,7 +405,9 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 - Saisie d'une intervention : ![saisie](captures/saisie.png)
 - Liste par jour : ![liste](captures/liste.png)
-- Salaire : `![salaire](captures/salaire.png)`
+- Salaire : ![salaire](captures/salaire.png)
+![salaire](captures/form.png)
+
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 

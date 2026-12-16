@@ -2,7 +2,7 @@
 
 namespace app\controllers;
 
-use app\models\SalaireModel;
+use App\Models\SalaireModel;
 use Flight;
 
 class SalaireController
