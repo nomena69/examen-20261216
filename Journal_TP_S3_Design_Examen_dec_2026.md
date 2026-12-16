@@ -33,7 +33,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |---|---|---|---|---|
 | 1. Conception et base de données | E1,E2 | 8h45 | 10h20 | oui |
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 9h55 | 10h35 | oui |
-| 3. Pannes et disponibilité | | | | |
+| 3. Pannes et disponibilité | E1 | 10h40 | 11h02 | oui |
 | 4. Salaire et pourcentages modifiables | | | | |
 | 5. Application web (3 pages) | | | | |
 | Bonus : interventions les plus rentables | | | | |
@@ -45,7 +45,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |---|---|---|---|
 | 10h20 | E2 | vrai_commitPrincipal-1 | Conception et base de données  |
 | 10h35 | E2 | vrai_commitPrincipal-2 | Requêtes SQL : activité et bénéfices |
-| | | | |
+|  11h04 | E1 | vrai_commitPrincipal-3 | Pannes et disponibilité |
 
 ---
 
@@ -184,6 +184,14 @@ JOIN chauffeur ON intervention.id_chauffeur = chauffeur.id_chauffeur
 JOIN tracteur ON intervention.id_tracteur = tracteur.id_tracteur
 JOIN parcelle ON intervention.id_parcelle = parcelle.id_parcelle;
 
+INSERT INTO panne_tracteur (id_tracteur, date_debut, date_fin, motif) VALUES
+(4, '2026-11-25', '2026-11-28', 'Changement courroie alternateur'),
+(2, '2026-12-02', '2026-12-02', 'Problème hydraulique relevage'),
+(3, '2026-12-03', '2026-12-04', 'Fuite circuit gasoil'),
+(1, '2026-12-10', NULL, 'Révision embrayage en cours');
+
+
+
 
 ```
 
@@ -259,11 +267,44 @@ Dates testées (au moins une date avec panne, une date sans panne, une date en l
 
 | Date testée | Tracteurs attendus | Tracteurs obtenus | Conforme |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 2026-12-02 | 1,3,4 | 1,3,4 | oui |
+| 2026-12-01 | 1,2,3,4 | 1,2,3,4 | oui |
+| 2026-12-10 | 2,3,4 | 2,3,4 | oui |
 
 ```sql
+
+SELECT
+    tracteur.id_tracteur,
+    modele
+FROM tracteur
+WHERE tracteur.id_tracteur NOT IN (
+    SELECT id_tracteur
+    FROM panne_tracteur
+    WHERE date_debut <= '2026-12-03'
+    AND (date_fin IS NULL OR date_fin >= '2026-12-03')
+);
+
+SELECT
+    tracteur.id_tracteur,
+    modele
+FROM tracteur
+WHERE tracteur.id_tracteur NOT IN (
+    SELECT id_tracteur
+    FROM panne_tracteur
+    WHERE date_debut <= '2026-12-01'
+    AND (date_fin IS NULL OR date_fin >= '2026-12-01')
+);
+
+SELECT
+    tracteur.id_tracteur,
+    modele
+FROM tracteur
+WHERE tracteur.id_tracteur NOT IN (
+    SELECT id_tracteur
+    FROM panne_tracteur
+    WHERE date_debut <= '2026-12-10'
+    AND (date_fin IS NULL OR date_fin >= '2026-12-10')
+);
 
 ```
 

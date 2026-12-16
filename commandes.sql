@@ -123,3 +123,44 @@ SELECT
     DATE(date_fin) AS date
 FROM vue_intervention
 GROUP BY DATE(date_fin);
+
+INSERT INTO panne_tracteur (id_tracteur, date_debut, date_fin, motif) VALUES
+(4, '2026-11-25', '2026-11-28', 'Changement courroie alternateur'),
+(2, '2026-12-02', '2026-12-02', 'Problème hydraulique relevage'),
+(3, '2026-12-03', '2026-12-04', 'Fuite circuit gasoil'),
+(1, '2026-12-10', NULL, 'Révision embrayage en cours');
+
+
+
+SELECT
+    tracteur.id_tracteur,
+    modele
+FROM tracteur
+WHERE tracteur.id_tracteur NOT IN (
+    SELECT id_tracteur
+    FROM panne_tracteur
+    WHERE date_debut <= '2026-12-03'
+    AND (date_fin IS NULL OR date_fin >= '2026-12-03')
+);
+
+SELECT
+    tracteur.id_tracteur,
+    modele
+FROM tracteur
+WHERE tracteur.id_tracteur NOT IN (
+    SELECT id_tracteur
+    FROM panne_tracteur
+    WHERE date_debut <= '2026-12-01'
+    AND (date_fin IS NULL OR date_fin >= '2026-12-01')
+);
+
+SELECT
+    tracteur.id_tracteur,
+    modele
+FROM tracteur
+WHERE tracteur.id_tracteur NOT IN (
+    SELECT id_tracteur
+    FROM panne_tracteur
+    WHERE date_debut <= '2026-12-10'
+    AND (date_fin IS NULL OR date_fin >= '2026-12-10')
+);
