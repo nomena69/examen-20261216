@@ -230,7 +230,7 @@ GROUP BY date_debut, modele, nom, prenom;
 Résultat obtenu (copie du tableau ou capture) :
 
 
-![Schéma MLD](img/req-1.png)
+![Liste par jour des tracteurs et du chauffeur](img/req-1.png)
 
 Difficultés rencontrées :
 
@@ -246,7 +246,7 @@ GROUP BY modele;
 
 Résultat obtenu :
 
-![Schéma MLD](img/req-2.png)
+![otal du bénéfice par tracteur](img/req-2.png)
 
 
 Vérification manuelle d'au moins un total (calcul à la main) :
@@ -263,7 +263,7 @@ GROUP BY DATE(date_fin);
 
 Résultat obtenu :
 
-![Schéma MLD](img/req-3.png)
+![Total du bénéfice par jour](img/req-3.png)
 
 
 ---
@@ -349,7 +349,7 @@ ORDER BY date(date_debut), nom;
 
 Résultat obtenu :
 
-![Schéma MLD](img/req-4.png)
+![salaire journalier](img/req-4.png)
 
 
 ### Modification des pourcentages
@@ -383,9 +383,9 @@ Test réalisé (avant et après modification) :
 | Élément | Fichier ou dossier |
 |---|---|
 | Fichier de routes | routes.php |
-| Contrôleurs | FormController |
-| Modèles ou accès base de données | |
-| Vues | accueil.php |
+| Contrôleurs | FormController, ListController |
+| Modèles ou accès base de données | InterventionModel, ListModel |
+| Vues | accueil.php, liste.php |
 | Configuration de la base | init.php |
 
 ### 7.2 Pages réalisées
@@ -393,15 +393,15 @@ Test réalisé (avant et après modification) :
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
 | Saisie d'une intervention | GET / ; POST /intervention  | FormController : 'affForm' ; FormController: 'insert_intervention'| Oui | E1 |
-| Liste par jour avec filtre sur la date | | | | |
+| Liste par jour avec filtre sur la date | GET /listeTraitement(/@date) | ListController: 'affListe' | Oui | E2 |
 | Salaire journalier et modification des pourcentages | | | | |
 
 ### 7.3 Captures d'écran
 
 Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
-- Saisie d'une intervention : ![Schéma MLD](captures/saisie.png)
-- Liste par jour : `![liste](captures/liste.png)`
+- Saisie d'une intervention : ![saisie](captures/saisie.png)
+- Liste par jour : ![liste](captures/liste.png)
 - Salaire : `![salaire](captures/salaire.png)`
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
@@ -436,6 +436,7 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 | 1 | 8h40 | E1 | Gemini | Genere moi des donnees pouvant etre inserer dans les tables du fichier commandes.sql | commande d'insertions de donnees |
 | 2 | 10h10 | E2 | Gemini | comment on affiche des dates sans les heures | En SQL (MariaDB / MySQL), on utilise la fonction DATE() sur une colonne de type DATETIME ou TIMESTAMP pour ne garder que la date (AAAA-MM-JJ), sans l'heure. |
 | 3 | 11h40 | E1 | Gemini |  adapte nos requete SQL pour qu'ils soient possible en SQLITE | commandes en sqlite |
+| 4 | 12h30 | E2 | Gemini |  pour quoi on met @date entre parenthèses GET /listeTraitement(/@date) | ca permet de passer un parametre optionnel sur la route, donc si on renseigne pas, il n'y a pas de variable date |
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
 
@@ -447,7 +448,8 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 ### Fonctionnalités opérationnelles
 
--
+- Saisie (formulaire)
+- Liste par jour (avec filtre sur date)
 
 ### Points bloquants restants
 
