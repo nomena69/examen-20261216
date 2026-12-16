@@ -434,7 +434,7 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 |---|---|---|---|---|---|
 | 1 | 8h40 | E1 | Gemini | Genere moi des donnees pouvant etre inserer dans les tables du fichier commandes.sql | commande d'insertions de donnees |
 | 2 | 10h10 | E2 | Gemini | comment on affiche des dates sans les heures | En SQL (MariaDB / MySQL), on utilise la fonction DATE() sur une colonne de type DATETIME ou TIMESTAMP pour ne garder que la date (AAAA-MM-JJ), sans l'heure. |
-| 3 | | | | | |
+| 3 | 11h40 | E1 | Gemini |  adapte nos requete SQL pour qu'ils soient possible en SQLITE | commandes en sqlite |
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
 
