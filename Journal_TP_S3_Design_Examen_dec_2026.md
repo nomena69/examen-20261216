@@ -11,8 +11,8 @@
 |---|---|
 | Promotion | DSP6 |
 | Groupe (numéro ou nom) |  |
-| Lien du dépôt Git | |
-| SGBD choisi (MySQL ou PostgreSQL) | MySQL |
+| Lien du dépôt Git | https://github.com/nomena69/examen-20261216.git |
+| SGBD choisi (MySQL ou PostgreSQL) | SQLite |
 | Heure de début du TP | 8h30 |
 | Heure de fin du TP | |
 
@@ -31,7 +31,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
-| 1. Conception et base de données | | | | |
+| 1. Conception et base de données | E1,E2 | 8h45 | | |
 | 2. Requêtes SQL : activité et bénéfices | | | | |
 | 3. Pannes et disponibilité | | | | |
 | 4. Salaire et pourcentages modifiables | | | | |
@@ -55,8 +55,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Table | Rôle | Colonnes principales |
 |---|---|---|
-| | | |
-| | | |
+| parcelle | Stock les parcelles agricoles des clients ainsi que leur surface connue à l'avance en hectares.  | id_parcelle, nom, surface_ha |
+| tracteur | Répertorie les tracteurs de la coopérative et fixe le montant de recette minimum journalier attendu pour chacun.  | id_tracteur, modele, recette_minimum|
 | | | |
 
 ### 3.2 Schéma (MCD ou MLD)
