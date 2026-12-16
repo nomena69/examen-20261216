@@ -43,7 +43,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
-| | | | |
+| 9h50 | E1 | table-5 + finition table | Conception et base de données  |
 | | | | |
 | | | | |
 
