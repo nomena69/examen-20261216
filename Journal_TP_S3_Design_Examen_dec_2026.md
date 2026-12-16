@@ -58,7 +58,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | parcelle | Stock les parcelles agricoles des clients ainsi que leur surface connue à l'avance en hectares.  | id_parcelle, nom, surface_ha |
 | tracteur | Répertorie les tracteurs de la coopérative et fixe le montant de recette minimum journalier attendu pour chacun.  | id_tracteur, modele, recette_minimum|
 | chauffeur | Répertorie les chauffeurs qui conduisent les tracteurs lors des interventions journalières.intervention : Enregistre chaque travail effectué sur une parcelle par un tracteur et un chauffeur donné, avec les dates/heures, la recette encaissée et le gasoil consommé. | id_chauffeur, nom, prenom |
-| | | |
+| intervention | Enregistre chaque travail effectué sur une parcelle par un tracteur et un chauffeur donné, avec les dates/heures, la recette encaissée et le gasoil consommé. | id_intervention, id_tracteur, id_chauffeur, id_parcelle, date_debut, date_fin, montant_recette, montant_gasoil |
 
 ### 3.2 Schéma (MCD ou MLD)
 

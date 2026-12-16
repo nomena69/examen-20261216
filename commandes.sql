@@ -16,5 +16,17 @@ CREATE TABLE chauffeur (
     prenom VARCHAR(100) NOT NULL
 );
 
-
+CREATE TABLE intervention (
+    id_intervention INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER NOT NULL,
+    id_chauffeur INTEGER NOT NULL,
+    id_parcelle INTEGER NOT NULL,
+    date_debut DATETIME NOT NULL,
+    date_fin DATETIME NOT NULL,
+    montant_recette DECIMAL(12, 2) NOT NULL,
+    montant_gasoil DECIMAL(12, 2) NOT NULL,
+    FOREIGN KEY (id_tracteur) REFERENCES tracteur(id_tracteur),
+    FOREIGN KEY (id_chauffeur) REFERENCES chauffeur(id_chauffeur),
+    FOREIGN KEY (id_parcelle) REFERENCES parcelle(id_parcelle)
+);
 
