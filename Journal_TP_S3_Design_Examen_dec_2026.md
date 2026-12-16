@@ -66,9 +66,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 Coller ici le schéma (image ou texte) :
 
-```text
-
-```
+![Schéma MLD](schema.png)
 
 ### 3.3 Choix de conception à justifier
 
