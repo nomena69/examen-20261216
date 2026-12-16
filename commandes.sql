@@ -100,3 +100,15 @@ JOIN tracteur ON intervention.id_tracteur = tracteur.id_tracteur
 JOIN parcelle ON intervention.id_parcelle = parcelle.id_parcelle;
 
 
+SELECT
+    date_debut AS date,
+    modele AS tracteur,
+    nom,
+    prenom,
+    SUM(surface_ha) AS hectares_travailles,
+    SUM(montant_recette) AS montant_recette,
+    SUM(montant_gasoil) AS montant_gasoil
+FROM vue_intervention
+GROUP BY date_debut, modele, nom, prenom;
+
+
