@@ -402,8 +402,8 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 
 | N° | Heure | Étudiant | Outil | Prompt envoyé (copie intégrale) | Utilisation de la réponse (reprise telle quelle, adaptée, rejetée) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | 8h40 | E1 | Gemini | Genere moi des donnees pouvant etre inserer dans les tables du fichier commandes.sql | commande d'insertions de donnees |
+| 2 | 10h10 | E2 | Gemini | comment on affiche des dates sans les heures | En SQL (MariaDB / MySQL), on utilise la fonction DATE() sur une colonne de type DATETIME ou TIMESTAMP pour ne garder que la date (AAAA-MM-JJ), sans l'heure. |
 | 3 | | | | | |
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
@@ -424,11 +424,11 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 ### Apprentissages principaux (3 lignes maximum par étudiant)
 
-- Étudiant 1 :
+- Étudiant 1 : 
 - Étudiant 2 :
 
 ### Déclaration
 
 Nous déclarons que chaque membre du binôme peut expliquer l'ensemble du code et des requêtes rendus.
 
-Signatures (noms) : 
+Signatures (noms) : Helinombana , Nomena
