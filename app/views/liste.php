@@ -6,6 +6,7 @@
     <title>Liste par jour</title>
 </head>
 <body>
+    <a href="/">Retour</a>
     <h1>Liste tracteur/chauffeur par jour</h1>
 
     <form method="GET" action="/listeTraitement">
