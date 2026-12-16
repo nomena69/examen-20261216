@@ -443,6 +443,7 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 | 2 | 10h10 | E2 | Gemini | comment on affiche des dates sans les heures | En SQL (MariaDB / MySQL), on utilise la fonction DATE() sur une colonne de type DATETIME ou TIMESTAMP pour ne garder que la date (AAAA-MM-JJ), sans l'heure. |
 | 3 | 11h40 | E1 | Gemini |  adapte nos requete SQL pour qu'ils soient possible en SQLITE | commandes en sqlite |
 | 4 | 12h30 | E2 | Gemini |  pour quoi on met @date entre parenthèses GET /listeTraitement(/@date) | ca permet de passer un parametre optionnel sur la route, donc si on renseigne pas, il n'y a pas de variable date |
+| 5 | 14h46 | E2 | Gemini |  rajouter du css | nouveaux css |
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
 

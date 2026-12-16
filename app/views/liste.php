@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liste par jour</title>
+    <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-    <a href="/">Retour</a>
+    <p><a href="/">Retour</a></p>
     <h1>Liste tracteur/chauffeur par jour</h1>
 
     <form method="GET" action="/listeTraitement">
@@ -16,10 +17,8 @@
         <a href="/listeTraitement">Tout afficher</a>
     </form>
 
-    <br>
-
     <?php if (!empty($listeParJour)): ?>
-        <table border="1" cellpadding="6" cellspacing="0">
+        <table>
             <thead>
                 <tr>
                     <th>Date</th>

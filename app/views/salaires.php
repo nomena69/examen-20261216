@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Salaire journalier des chauffeurs</title>
+    <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
     <h1>Salaire journalier des chauffeurs</h1>
 
     <p>
         <a href="salaires/pourcentages">Modifier les taux et dates d'effet</a>
-        |
         <a href="/">Nouvelle intervention</a>
     </p>
 
-    <table border="1" cellpadding="6" cellspacing="0">
+    <table>
         <thead>
             <tr>
                 <th>Date</th>
