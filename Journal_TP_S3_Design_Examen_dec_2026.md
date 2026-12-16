@@ -14,7 +14,7 @@
 | Lien du dépôt Git | https://github.com/nomena69/examen-20261216.git |
 | SGBD choisi (MySQL ou PostgreSQL) | SQLite |
 | Heure de début du TP | 8h30 |
-| Heure de fin du TP | |
+| Heure de fin du TP | 14h22 |
 
 ### Membres du binôme
 
@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 9h55 | 10h35 | oui |
 | 3. Pannes et disponibilité | E1 | 10h40 | 11h02 | oui |
 | 4. Salaire et pourcentages modifiables | E2 | 11h05 | 11h36 | oui |
-| 5. Application web (3 pages) | E1, E2 | 11h40 | | |
+| 5. Application web (3 pages) | E1, E2 | 11h40 | 14h22 | oui |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
 
@@ -50,6 +50,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |  13h20 | E1 | Formulaire d'ajout | Application web |
 |  13h45 | E2 | Liste par jour | Application web |
 |  14h20 | E1 | Formulaire salaire + liste salaire journalier | Application web |
+|  14h25 | E2 | vrai_commitPrincipal-5 | Application web |
 
 
 ---
@@ -386,9 +387,9 @@ Test réalisé (avant et après modification) :
 | Élément | Fichier ou dossier |
 |---|---|
 | Fichier de routes | routes.php |
-| Contrôleurs | FormController, ListController |
-| Modèles ou accès base de données | InterventionModel, ListModel |
-| Vues | accueil.php, liste.php |
+| Contrôleurs | FormController, ListController, SalaireController |
+| Modèles ou accès base de données | InterventionModel,  ListModel, SalaireModel |
+| Vues | accueil.php, liste.php, regle_salaire.php, salaires.php |
 | Configuration de la base | init.php |
 
 ### 7.2 Pages réalisées
@@ -411,8 +412,8 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 
--
--
+- Contrôle sur date effet 
+- Gestion de doublon
 
 ---
 
@@ -445,7 +446,7 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
 
-Décrire un cas où la réponse proposée était fausse ou inadaptée, et la correction apportée :
+Décrire un cas où la réponse proposée était fausse ou inadaptée, et la correction apportée : 
 
 ---
 
@@ -455,16 +456,18 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 - Saisie (formulaire)
 - Liste par jour (avec filtre sur date)
+- Page du salaire journalier des chauffeurs, avec un formulaire pour modifier les pourcentagese
 
 ### Points bloquants restants
 
--
+- Contrôle sur date effet 
+- Gestion de doublon
 
 ### Apprentissages principaux (3 lignes maximum par étudiant)
 
-- Étudiant 1 : 
-- Étudiant 2 :
-
+- Étudiant 1 : meilleur utilisation de MVC + liaison avec base (SQLite)
+- Étudiant 2 : meilleur utilisation de MVC + liaison avec base (SQLite)
+ 
 ### Déclaration
 
 Nous déclarons que chaque membre du binôme peut expliquer l'ensemble du code et des requêtes rendus.
