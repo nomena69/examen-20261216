@@ -59,6 +59,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | tracteur | Répertorie les tracteurs de la coopérative et fixe le montant de recette minimum journalier attendu pour chacun.  | id_tracteur, modele, recette_minimum|
 | chauffeur | Répertorie les chauffeurs qui conduisent les tracteurs lors des interventions journalières.intervention : Enregistre chaque travail effectué sur une parcelle par un tracteur et un chauffeur donné, avec les dates/heures, la recette encaissée et le gasoil consommé. | id_chauffeur, nom, prenom |
 | intervention | Enregistre chaque travail effectué sur une parcelle par un tracteur et un chauffeur donné, avec les dates/heures, la recette encaissée et le gasoil consommé. | id_intervention, id_tracteur, id_chauffeur, id_parcelle, date_debut, date_fin, montant_recette, montant_gasoil |
+| panne_tracteur | Enregistre les périodes d'immobilisation d'un tracteur en panne afin de vérifier sa disponibilité à une date donnée et de calculer le taux de pannes mensuel. | id_panne, id_tracteur, date_debut, date_fin, motif | 
 
 ### 3.2 Schéma (MCD ou MLD)
 

@@ -30,3 +30,13 @@ CREATE TABLE intervention (
     FOREIGN KEY (id_parcelle) REFERENCES parcelle(id_parcelle)
 );
 
+CREATE TABLE panne_tracteur (
+    id_panne INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE,
+    motif VARCHAR(255),
+    FOREIGN KEY (id_tracteur) REFERENCES tracteur(id_tracteur)
+);
+
+
