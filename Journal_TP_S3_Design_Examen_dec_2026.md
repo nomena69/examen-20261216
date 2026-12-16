@@ -381,11 +381,11 @@ Test réalisé (avant et après modification) :
 
 | Élément | Fichier ou dossier |
 |---|---|
-| Fichier de routes | |
-| Contrôleurs | |
+| Fichier de routes | routes.php |
+| Contrôleurs | FormController |
 | Modèles ou accès base de données | |
-| Vues | |
-| Configuration de la base | |
+| Vues | accueil.php |
+| Configuration de la base | init.php |
 
 ### 7.2 Pages réalisées
 
