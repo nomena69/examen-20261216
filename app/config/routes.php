@@ -8,4 +8,6 @@ use flight\net\Router;
  * @var Engine $app
  */
 
+
 Flight::route('GET /', [ FormController::class, 'affForm' ]);
+Flight::route('POST /intervention', [FormController::class, 'insert_intervention']);
