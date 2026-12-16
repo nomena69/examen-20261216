@@ -48,3 +48,37 @@ CREATE TABLE regle_salaire (
 );
 
 
+INSERT INTO parcelle (nom, surface_ha) VALUES
+('Parcelle Antanety', 3.50),
+('Parcelle Vinaninkarena', 5.00),
+('Parcelle Betafo', 4.20),
+('Parcelle Ambohimiarivo', 2.80),
+('Parcelle Sahatsiho', 6.00);
+
+INSERT INTO tracteur (modele, recette_minimum) VALUES
+('Massey Ferguson 240', 80000.00),
+('John Deere 5055E', 100000.00),
+('New Holland TD5.85', 90000.00),
+('Kubota M7060', 95000.00);
+
+INSERT INTO chauffeur (nom, prenom) VALUES
+('Rakotomalala', 'Hery'),
+('Rasolofo', 'Nadia'),
+('Randrianarisoa', 'Tiana'),
+('Rajaonarison', 'Mamy');
+
+INSERT INTO intervention (id_tracteur, id_chauffeur, id_parcelle, date_debut, date_fin, montant_recette, montant_gasoil) VALUES
+(1, 1, 1, '2026-12-01 07:30:00', '2026-12-01 10:00:00', 55000.00, 14000.00),
+(1, 1, 4, '2026-12-01 11:00:00', '2026-12-01 13:30:00', 45000.00, 11000.00),
+(2, 2, 2, '2026-12-01 08:00:00', '2026-12-01 12:00:00', 110000.00, 26000.00),
+(3, 3, 3, '2026-12-01 09:00:00', '2026-12-01 12:30:00', 70000.00, 18000.00),
+
+(3, 1, 5, '2026-12-02 07:00:00', '2026-12-02 10:30:00', 95000.00, 22000.00),
+(3, 1, 1, '2026-12-02 13:30:00', '2026-12-02 16:00:00', 50000.00, 12500.00),
+(1, 2, 2, '2026-12-02 08:30:00', '2026-12-02 12:00:00', 85000.00, 20000.00),
+(4, 4, 3, '2026-12-02 09:00:00', '2026-12-02 13:00:00', 105000.00, 24000.00),
+
+(1, 3, 4, '2026-12-03 08:00:00', '2026-12-03 10:30:00', 40000.00, 10000.00),
+(2, 1, 5, '2026-12-03 07:30:00', '2026-12-03 11:30:00', 120000.00, 28000.00),
+(4, 4, 1, '2026-12-03 13:00:00', '2026-12-03 16:30:00', 60000.00, 15000.00);
+
